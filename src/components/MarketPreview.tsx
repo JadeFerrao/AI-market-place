@@ -241,7 +241,7 @@ const RatingCount = styled.span`
 
 const products = [
   {
-    icon: '🖼️',
+    icon: <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>,
     title: 'NeuroCanvas Pro',
     creator: 'synthwave.ai',
     description:
@@ -253,7 +253,7 @@ const products = [
     featured: true,
   },
   {
-    icon: '🤖',
+    icon: <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><path d="M8 16h.01M16 16h.01"/></svg>,
     title: 'TaskPilot Agent',
     creator: 'autodev_labs',
     description:
@@ -265,7 +265,7 @@ const products = [
     featured: false,
   },
   {
-    icon: '🎲',
+    icon: <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/></svg>,
     title: 'DungeonMind AI',
     creator: 'pixel_forge',
     description:
@@ -278,14 +278,14 @@ const products = [
   },
 ];
 
-const containerVariants = {
+const containerVariants: any = {
   hidden: {},
   visible: {
     transition: { staggerChildren: 0.12 },
   },
 };
 
-const cardVariants = {
+const cardVariants: any = {
   hidden: { opacity: 0, y: 50 },
   visible: {
     opacity: 1,
@@ -294,6 +294,19 @@ const cardVariants = {
   },
 };
 
+const ExploreMoreBtn = styled(motion.button)`
+  display: block;
+  margin: 4rem auto 0;
+  padding: 1rem 3rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: ${({ theme }) => theme.colors.bg};
+  background: ${({ theme }) => theme.colors.accent};
+  border-radius: ${({ theme }) => theme.radii.full};
+  cursor: pointer;
+  border: none;
+`;
+
 export default function MarketPreview() {
   return (
     <Section id="explore">
@@ -301,7 +314,7 @@ export default function MarketPreview() {
         <SectionTag
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ duration: 0.4 }}
         >
           Marketplace
@@ -309,7 +322,7 @@ export default function MarketPreview() {
         <SectionTitle
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
           Featured AI Tools
@@ -317,7 +330,7 @@ export default function MarketPreview() {
         <SectionSubtitle
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           Handpicked by the community. The best tools trending this week.
@@ -328,7 +341,7 @@ export default function MarketPreview() {
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: '-80px' }}
+        viewport={{ once: false, margin: '-80px' }}
       >
         {products.map((product) => (
           <ProductCard

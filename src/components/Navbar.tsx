@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const MotionLink = motion.create(Link);
 
@@ -45,13 +46,22 @@ const Logo = styled(MotionLink)`
   gap: 0.5rem;
 `;
 
+const BetaBadge = styled.span`
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.colors.accent};
+  border: 1px solid rgba(0,255,170,0.3);
+  background: rgba(0,255,170,0.07);
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  white-space: nowrap;
+`;
+
 const LogoDot = styled.span`
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: ${({ theme }) => theme.colors.accent};
-  box-shadow: 0 0 12px ${({ theme }) => theme.colors.accentGlow};
+  display: none;
 `;
 
 const NavLinks = styled.ul`
@@ -65,6 +75,7 @@ const NavLinks = styled.ul`
 `;
 
 const NavLink = styled(MotionLink)`
+  font-family: ${({ theme }) => theme.fonts.heading};
   font-size: 0.875rem;
   font-weight: 500;
   color: ${({ theme }) => theme.colors.textMuted};
@@ -97,6 +108,7 @@ const CTAButton = styled(MotionLink)`
   text-align: center;
   text-decoration: none;
   padding: 0.625rem 1.5rem;
+  font-family: ${({ theme }) => theme.fonts.heading};
   font-size: 0.875rem;
   font-weight: 600;
   color: ${({ theme }) => theme.colors.bg};
@@ -192,12 +204,7 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Explore', path: '/explore' },
-    { name: 'Categories', path: '/#categories' },
-    { name: 'Dashboard', path: '/dashboard' },
-  ];
+  const navLinks: { name: string; path: string }[] = [];
 
   return (
     <>
@@ -213,7 +220,9 @@ export default function Navbar() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
-            Aether <LogoDot />
+            <Image src="/logo.png" alt="Aether" width={32} height={32} style={{ borderRadius: '6px' }} />
+            ÆTHER
+            <BetaBadge>Public Beta</BetaBadge>
           </Logo>
 
           <NavLinks>
@@ -240,7 +249,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.4 }}
           >
-            Launch App
+            Login
           </CTAButton>
 
           <MobileMenuButton
@@ -275,7 +284,7 @@ export default function Navbar() {
               </MobileNavLink>
             ))}
             <MobileNavLink href="/login" onClick={() => setMobileOpen(false)} style={{ color: '#00ffaa' }}>
-              Launch App
+              Login
             </MobileNavLink>
           </MobileMenu>
         )}
