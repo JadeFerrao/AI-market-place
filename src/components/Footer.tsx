@@ -3,6 +3,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 
 const FooterWrapper = styled.footer`
   position: relative;
@@ -73,7 +74,7 @@ const FooterColumnTitle = styled.h4`
   margin-bottom: 1.25rem;
 `;
 
-const FooterLink = styled(motion.a)`
+const FooterLink = styled(motion.div)`
   display: block;
   font-size: 0.875rem;
   color: ${({ theme }) => theme.colors.textDim};
@@ -147,16 +148,15 @@ export default function Footer() {
 
           <FooterColumn>
             <FooterColumnTitle>Product</FooterColumnTitle>
-            <FooterLink whileHover={{ x: 3 }}>Marketplace</FooterLink>
-            <FooterLink whileHover={{ x: 3 }}>Pricing</FooterLink>
-            <FooterLink whileHover={{ x: 3 }}>Creator Studio</FooterLink>
+            <Link href="/marketplace"><FooterLink whileHover={{ x: 3 }}>Marketplace</FooterLink></Link>
+            <Link href="/creator-studio"><FooterLink whileHover={{ x: 3 }}>Creator Studio</FooterLink></Link>
           </FooterColumn>
 
           <FooterColumn>
             <FooterColumnTitle>Company</FooterColumnTitle>
-            <FooterLink whileHover={{ x: 3 }}>About</FooterLink>
-            <FooterLink whileHover={{ x: 3 }}>Privacy</FooterLink>
-            <FooterLink whileHover={{ x: 3 }}>Terms</FooterLink>
+            <Link href="/about"><FooterLink whileHover={{ x: 3 }}>About</FooterLink></Link>
+            <Link href="/privacy"><FooterLink whileHover={{ x: 3 }}>Privacy</FooterLink></Link>
+            <Link href="/terms"><FooterLink whileHover={{ x: 3 }}>Terms</FooterLink></Link>
           </FooterColumn>
         </FooterTop>
 

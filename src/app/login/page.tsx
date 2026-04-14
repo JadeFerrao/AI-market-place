@@ -3,11 +3,10 @@
 import React from 'react';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
-import Link from 'next/link';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
-const MotionLink = motion.create(Link);
-
-const LoginWrapper = styled.div`
+const Wrap = styled.div`
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -16,6 +15,7 @@ const LoginWrapper = styled.div`
   padding: 2rem;
   position: relative;
   overflow: hidden;
+  cursor: pointer;
 `;
 
 const Glow = styled.div`
@@ -27,181 +27,145 @@ const Glow = styled.div`
   left: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  opacity: 0.5;
+  opacity: 0.4;
 `;
 
-const LoginCard = styled(motion.div)`
+const Card = styled(motion.div)`
   width: 100%;
-  max-width: 450px;
-  padding: 3rem;
+  max-width: 400px;
+  padding: 3rem 2.5rem;
   background: ${({ theme }) => theme.colors.bgGlass};
   backdrop-filter: blur(20px);
   border: 1px solid ${({ theme }) => theme.colors.borderGlass};
   border-radius: ${({ theme }) => theme.radii.xl};
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: default;
 `;
 
-const LogoArea = styled.div`
-  text-align: center;
-  margin-bottom: 2.5rem;
+const LogoRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+`;
+
+const LogoName = styled.span`
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: ${({ theme }) => theme.colors.white};
+  letter-spacing: -0.02em;
 `;
 
 const Title = styled.h1`
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
   font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: ${({ theme }) => theme.colors.white};
+  margin-bottom: 0.5rem;
 `;
 
-const Subtitle = styled.p`
+const Sub = styled.p`
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: 0.875rem;
   color: ${({ theme }) => theme.colors.textMuted};
-  font-size: 0.9rem;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
 `;
 
-const Form = styled.form`
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-`;
-
-const FormGroup = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-`;
-
-const Label = styled.label`
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: ${({ theme }) => theme.colors.textMuted};
-`;
-
-const Input = styled.input`
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid ${({ theme }) => theme.colors.borderGlass};
-  padding: 0.875rem;
-  border-radius: ${({ theme }) => theme.radii.md};
-  color: white;
-  font-family: inherit;
-  transition: all 0.2s ease;
-
-  &:focus {
-    outline: none;
-    border-color: ${({ theme }) => theme.colors.accent};
-    background: rgba(255, 255, 255, 0.06);
-  }
-`;
-
-const SubmitButton = styled(MotionLink)`
-  display: block;
-  text-align: center;
-  text-decoration: none;
-  background: ${({ theme }) => theme.colors.accent};
-  color: ${({ theme }) => theme.colors.bg};
-  padding: 1rem;
-  border-radius: ${({ theme }) => theme.radii.full};
-  font-weight: 700;
-  margin-top: 1rem;
-`;
-
-const Divider = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin: 1.5rem 0;
-  color: ${({ theme }) => theme.colors.textDim};
-  font-size: 0.8rem;
-
-  &::before, &::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: ${({ theme }) => theme.colors.borderGlass};
-  }
-`;
-
-const SocialButton = styled(motion.button)`
+const GoogleBtn = styled(motion.button)`
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  padding: 0.875rem;
-  background: transparent;
-  border: 1px solid ${({ theme }) => theme.colors.borderGlass};
-  border-radius: ${({ theme }) => theme.radii.md};
-  font-weight: 500;
-  color: ${({ theme }) => theme.colors.text};
+  padding: 0.9rem 1.5rem;
+  background: #fff;
+  border-radius: 12px;
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  border: none;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
 
   &:hover {
-    background: ${({ theme }) => theme.colors.bgGlass};
+    box-shadow: 0 4px 24px rgba(255,255,255,0.15);
   }
 `;
 
-const FooterText = styled.p`
-  margin-top: 2rem;
-  text-align: center;
-  font-size: 0.85rem;
+const Terms = styled.p`
+  margin-top: 1.75rem;
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: 0.72rem;
   color: ${({ theme }) => theme.colors.textDim};
+  line-height: 1.6;
 
-  span {
+  a {
     color: ${({ theme }) => theme.colors.accent};
-    cursor: pointer;
-    font-weight: 500;
-    
-    &:hover {
-      text-decoration: underline;
-    }
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
   }
 `;
+
+// Google G SVG
+function GoogleIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+      <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      <path fill="none" d="M0 0h48v48H0z"/>
+    </svg>
+  );
+}
 
 export default function LoginPage() {
+  const router = useRouter();
+
+  const handleGoogleSignIn = () => {
+    // TODO: wire up Google OAuth
+    console.log('Google sign in');
+  };
+
   return (
-    <LoginWrapper>
+    <Wrap onClick={() => router.back()}>
       <Glow />
-      <LoginCard
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5 }}
+      <Card
+        onClick={(e) => e.stopPropagation()}
+        initial={{ opacity: 0, y: 24, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.5, ease: 'easeOut' }}
       >
-        <LogoArea>
-          <Title>Welcome Back</Title>
-          <Subtitle>Enter your credentials to access Aether</Subtitle>
-        </LogoArea>
+        <LogoRow>
+          <Image src="/logo.png" alt="Aether" width={28} height={28} style={{ borderRadius: '6px' }} />
+          <LogoName>ÆTHER</LogoName>
+        </LogoRow>
 
-        <Form onSubmit={(e) => e.preventDefault()}>
-          <FormGroup>
-            <Label>Email Address</Label>
-            <Input type="email" placeholder="name@company.com" />
-          </FormGroup>
-          <FormGroup>
-            <Label>Password</Label>
-            <Input type="password" placeholder="••••••••" />
-          </FormGroup>
-          <SubmitButton
-            href="/dashboard"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            Sign In
-          </SubmitButton>
-        </Form>
+        <Title>Welcome</Title>
+        <Sub>Sign in to start building and selling<br />AI tools on Aether.</Sub>
 
-        <Divider>or continue with</Divider>
+        <GoogleBtn
+          onClick={handleGoogleSignIn}
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.97 }}
+        >
+          <GoogleIcon />
+          Continue with Google
+        </GoogleBtn>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <SocialButton whileHover={{ y: -2 }}>
-            <span>Connect Wallet (Web3)</span>
-          </SocialButton>
-          <SocialButton whileHover={{ y: -2 }}>
-            <span>GitHub</span>
-          </SocialButton>
-        </div>
-
-        <FooterText>
-          Don't have an account? <span>Create one</span>
-        </FooterText>
-      </LoginCard>
-    </LoginWrapper>
+        <Terms>
+          By continuing, you agree to our{' '}
+          <a href="#">Terms of Service</a> and{' '}
+          <a href="#">Privacy Policy</a>.
+        </Terms>
+      </Card>
+    </Wrap>
   );
 }

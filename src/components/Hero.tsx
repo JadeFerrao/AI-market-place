@@ -55,7 +55,6 @@ const SplineBg = styled.div`
   position: absolute;
   inset: -10% -20%;
   opacity: 0.85;
-  pointer-events: none;
 `;
 
 const Content = styled.div`
