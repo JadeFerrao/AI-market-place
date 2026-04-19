@@ -246,7 +246,7 @@ const SECTIONS = [
   },
   {
     title: '9. Contact',
-    content: `<p>For questions about these terms, contact our legal team at legal@aether.so or write to Aether Inc., 340 Pine Street, San Francisco, CA 94104.</p>`,
+    content: `<p>For questions about these terms, contact our legal team or write to Aether Inc., Silicon Valley USA.</p>`,
   },
 ];
 

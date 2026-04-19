@@ -183,7 +183,7 @@ export default function AboutPage() {
           ✦ Company
         </Tag>
         <HeroTitle initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.6 }}>
-          We are building the<br /><span>open AI market</span>
+          We are building the<br /><span>AI market</span>
         </HeroTitle>
         <HeroSub initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.5 }}>
           Aether is a small team with a big belief: intelligence should be owned by the people who build it.

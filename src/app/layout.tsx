@@ -20,6 +20,10 @@ export const metadata: Metadata = {
   description:
     'Discover, build, and sell small AI tools, games, and experimental ideas on the Aether marketplace. The future of creator-powered intelligence.',
   keywords: ['AI', 'marketplace', 'tools', 'games', 'creators', 'machine learning'],
+  icons: {
+    icon: '/logo.png',
+    apple: '/logo.png',
+  },
   openGraph: {
     title: 'Aether — AI Marketplace for Creators',
     description:
