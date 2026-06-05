@@ -285,7 +285,7 @@ export default function Hero() {
             whileHover={{ scale: 1.05, boxShadow: '0 0 40px rgba(0,255,170,0.45)' }}
             whileTap={{ scale: 0.95 }}
           >
-            Start Building
+            Watch Demo
           </BtnPrimary>
           <BtnOutline whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
             Browse Market
